@@ -1,17 +1,18 @@
 _Created 26 July, 2013 -- Adam Harmat_  
 _Updated 2 April, 2014 -- Michael Tribou_  
 _Updated 12 February, 2015 -- Adam Harmat_
+_Updated 20 July, 2015 -- Steven Waslander_
 
-MCPTAM was originally developed on Ubuntu 10.04 LTS with ROS Diamondback, but has since switched to Ubuntu 12.04 LTS with ROS Hydro. It might work with other versions of Ubuntu and ROS but this has not been tested, so it is recommended that 12.04 LTS and Hydro be used. The following instructions assume you have these two requirements met.
+MCPTAM was originally developed on Ubuntu 10.04 LTS with ROS Diamondback, but has since switched to Ubuntu 12.04 LTS with ROS Hydro, and has been tested on Ubuntu 14.04 with ROS Indigo. It might work with other versions of Ubuntu and ROS but this has not been tested, so it is recommended that 14.04 LTS and Indigo be used. The following instructions assume you have these two requirements met.
 
 A list of required ROS packages is given below:
 <pre>
-$ sudo apt-get install ros-hydro-image-transport ros-hydro-image-transport-plugins ros-hydro-pcl-ros ros-hydro-libg2o
+$ sudo apt-get install ros-indigo-image-transport ros-indigo-image-transport-plugins ros-indigo-pcl-ros ros-indigo-libg2o
 </pre>
 
 If you would like to use USB cameras that run using the `uvc_camera` node:
 <pre>
-$ sudo apt-get install ros-hydro-uvc-camera
+$ sudo apt-get install ros-indigo-uvc-camera
 </pre>
 
 If you would like to use the Kinect camera:
@@ -99,7 +100,7 @@ $ sudo make install
 
 Set up the ROS environment.
 <pre>
-$ source /opt/ros/hydro/setup.bash
+$ source /opt/ros/indigo/setup.bash
 </pre>
 
 Create a Catkin workspace for the package or use one you've defined previously.
