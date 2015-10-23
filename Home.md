@@ -14,15 +14,14 @@ MCPTAM is released under the [GNU General Public License, version 3](http://www.
 
 Source can be exported from the GitHub repository using:
 <pre>
-$ git clone https://github.com/aharmat/mcptam.git
+$ git clone https://github.com/WAVELaboratory/mcptam.git
 $ git checkout REL-0.1.3
 </pre>
 
 **Latest Development Source Code**
 
-Can be checked out of the GitHub repository at https://github.com/aharmat/mcptam.git. However, it is recommended to use the latest release, since the master branch is actively used for development and may be unstable at any given time.
+Can be checked out of the GitHub repository at https://github.com/WAVELaboratory/mcptam.git. However, it is recommended to use the latest release, since the master branch is actively used for development and may be unstable at any given time.
 
-&nbsp;
 
 ### Getting-Started Guide
 
@@ -70,7 +69,7 @@ If there is not sufficient FOV overlap to fully initialize the system in this wa
 [1] A Harmat, M Trentini, and I Sharf. Multi-Camera Tracking and Mapping for Unmanned Aerial Vehicles in Unstructured Environments. In _Journal of Intelligent and Robotic Systems_, August 2014. ([pdf](http://link.springer.com/article/10.1007/s10846-014-0085-y)) ([bib]
 (bib_harmat_2014)).
 
-[2] M J Tribou. _Relative pose estimation using non-overlapping multicamera clusters_. PhD thesis, University of Waterloo, 2014. ([pdf](http://hdl.handle.net/10012/8141)) ([bib](bib_tribou_2014_rpeunmc))
+[2]      Michael J. Tribou, Adam Harmat, David W.L. Wang, Inna Sharf, and Steven L. Waslander.  Multi-camera parallel tracking and mapping with non-overlapping fields of view. In _The International Journal of Robotics Research_, 34:1480-1500, October 2015. doi:10.1177/0278364915571429.  ([pdf](http://ijr.sagepub.com/content/34/12/1480.full.pdf+html)) ([bib](bib_tribou_2014_rpeunmc))
 
 &nbsp;
 
