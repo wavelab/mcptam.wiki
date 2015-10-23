@@ -69,7 +69,7 @@ If there is not sufficient FOV overlap to fully initialize the system in this wa
 [1] A Harmat, M Trentini, and I Sharf. Multi-Camera Tracking and Mapping for Unmanned Aerial Vehicles in Unstructured Environments. In _Journal of Intelligent and Robotic Systems_, August 2014. ([pdf](http://link.springer.com/article/10.1007/s10846-014-0085-y)) ([bib]
 (bib_harmat_2014)).
 
-[2]      Michael J. Tribou, Adam Harmat, David W.L. Wang, Inna Sharf, and Steven L. Waslander.  Multi-camera parallel tracking and mapping with non-overlapping fields of view. In _The International Journal of Robotics Research_, 34:1480-1500, October 2015. doi:10.1177/0278364915571429.  ([pdf](http://ijr.sagepub.com/content/34/12/1480.full.pdf+html)) ([bib](bib_tribou_2014_rpeunmc))
+[2]      Michael J. Tribou, Adam Harmat, David W.L. Wang, Inna Sharf, and Steven L. Waslander.  Multi-camera parallel tracking and mapping with non-overlapping fields of view. In _The International Journal of Robotics Research_, 34(12):1480-1500, October 2015. doi:10.1177/0278364915571429.  ([pdf](http://ijr.sagepub.com/content/34/12/1480.full.pdf+html)) ([bib](bib_tribou_2014_rpeunmc))
 
 &nbsp;
 
