@@ -51,6 +51,10 @@ If there is not sufficient FOV overlap to fully initialize the system in this wa
 
 &nbsp;
 
+## System Architecture
+
+A more detailed system architecture description can be found [here.](http://github.com/wavelab/mcptam/wiki/MCPTAM_Architecture).
+
 ### Authors
 
 **Adam Harmat** from the [Aerospace Mechatronics Lab [AML]](http://robotairshipfacility.mcgill.ca) at [McGill University](http://www.mcgill.ca)  
