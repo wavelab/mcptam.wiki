@@ -3,7 +3,7 @@ _Created 26 July, 2013 -- Adam Harmat_
 _Updated 2 April, 2014 -- Michael Tribou_  
 _Updated 12 February, 2015 -- Adam Harmat_
 ***
-###WaveLaboratory fork
+###Wavelab fork
 _Updated 20 July, 2015 -- Steven Waslander_
 
 MCPTAM was originally developed on Ubuntu 10.04 LTS with ROS Diamondback, but has since switched to Ubuntu 12.04 LTS with ROS Hydro, and has been tested on Ubuntu 14.04 with ROS Indigo. It might work with other versions of Ubuntu and ROS but this has not been tested, so it is recommended that 14.04 LTS and Indigo be used. The following instructions assume you have these two requirements met.
