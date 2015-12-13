@@ -6,9 +6,9 @@ _Updated 12 February, 2015 -- Adam Harmat_
 ###Wavelab fork
 _Updated 20 July, 2015 -- Steven Waslander_
 
-MCPTAM was originally developed on Ubuntu 10.04 LTS with ROS Diamondback, but has since switched to Ubuntu 12.04 LTS with ROS Hydro, and has been tested on Ubuntu 14.04 with ROS Indigo. It might work with other versions of Ubuntu and ROS but this has not been tested, so it is recommended that 14.04 LTS and Indigo be used. The following instructions assume you have these two requirements met.
+MCPTAM is maintain for Ubuntu 14.04 and ROS Indigo only.  The following instructions assume you have these two requirements met.
 
-A list of required ROS packages is given below:
+The list of required ROS packages is given below:
 <pre>
 $ sudo apt-get install ros-indigo-image-transport ros-indigo-image-transport-plugins ros-indigo-pcl-ros ros-indigo-libg2o
 </pre>
@@ -18,11 +18,19 @@ If you would like to use USB cameras that run using the `uvc_camera` node:
 $ sudo apt-get install ros-indigo-uvc-camera
 </pre>
 
-If you would like to use the Kinect camera:
-<pre>
-</pre>
 
-### 1. Prerequisites Installation
+
+### 1. Script installation
+
+As part of our Travis CI integration, it is now possible to install MCPTAM and all its dependencies with one script.  Note that the script assumes a clean install, and therefore creates a catkin workspace as part of the process.  If you have one already, be sure to modify the script accordingly.
+
+    wget https://github.com/wavelab/mcptam/raw/master/scripts/ci_install.bash
+    chmod a+x ci_install.bash
+    ./ci_install.bash
+
+ 
+
+### 2. Prerequisites Installation
 You can install all prerequisites by running the following script as root. Alternatively you can install manually by going through sections 1.1 to 1.3.
 
     #!/bin/bash
@@ -97,7 +105,7 @@ $ sudo make install
 
 &nbsp;
 
-### 2. Building MCPTAM
+### 3. Building MCPTAM
 
 (It is assumed that you are using ROS Hydro and the Catkin build system)
 
@@ -130,7 +138,7 @@ $ catkin_make
 
 &nbsp;
 
-### 3. Camera Intrinsic Calibration
+### 4. Camera Intrinsic Calibration
 
 To calibrate the intrinsic parameters of the cameras for the Taylor camera model, run the `camera_calibrator` program in the `mcptam` package. 
 
@@ -177,7 +185,7 @@ Run the `camera_calibrator` node for each of the cameras in your cluster. Make s
 
 &nbsp;
 
-### 4. Camera Extrinsic Calibration
+### 5. Camera Extrinsic Calibration
 
 Once all the camera intrinsic parameters are calibrated, it's time to run the `pose_calibrator` to get the extrinsic parameters (translation and orientation of the cameras within the camera cluster). Create a folder for the extrinsic calibrations of the component cameras.
 <pre>
@@ -254,7 +262,7 @@ You are now ready to use MCPTAM.
 
 &nbsp;
 
-### 5. Running MCPTAM
+### 6. Running MCPTAM
 
 Here is an example launch file for the @mcptam@ node.
 
