@@ -14,14 +14,13 @@ MCPTAM is released under the [GNU General Public License, version 3](http://www.
 
 Source can be exported from the GitHub repository using:
 <pre>
-$ git clone https://github.com/WAVELaboratory/mcptam.git
+$ git clone https://github.com/wavelab/mcptam.git
 $ git checkout REL-0.1.3
 </pre>
 
 **Latest Development Source Code**
 
-Can be checked out of the GitHub repository at https://github.com/WAVELaboratory/mcptam.git. However, it is recommended to use the latest release, since the master branch is actively used for development and may be unstable at any given time.
-
+The latest source can be checked out of the GitHub repository at https://github.com/wavelab/mcptam.git. This is the master branch, and so should be fully functional at all times.  Please report any issues you have when using it.
 
 ### Getting-Started Guide
 
