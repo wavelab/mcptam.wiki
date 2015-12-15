@@ -3,24 +3,21 @@ _Updated 15 Dec, 2015 -- Steven Waslander_
 MCPTAM is maintained for Ubuntu 14.04 and ROS Indigo only, although it REL 0.1.3 is known to work in Ubuntu 12.04 and ROS Hydro as well.  The following instructions assume you are working in Ubuntu 14.04 and ROS Indigo.
 
 The list of required ROS packages is given below:
-<pre>
-$ sudo apt-get install ros-indigo-image-transport ros-indigo-image-transport-plugins ros-indigo-pcl-ros ros-indigo-libg2o
-</pre>
+
+    $ sudo apt-get install ros-indigo-image-transport ros-indigo-image-transport-plugins ros-indigo-pcl-ros ros-indigo-libg2o
 
 If you would like to use USB cameras that run using the `uvc_camera` node:
-<pre>
-$ sudo apt-get install ros-indigo-uvc-camera
-</pre>
 
+    $ sudo apt-get install ros-indigo-uvc-camera
 
 
 ### 1. Script installation
 
 As part of our Travis CI integration, it is now possible to install MCPTAM and all its dependencies with one script.  Note that the script assumes a clean install, and therefore creates a catkin workspace as part of the process.  If you have one already, be sure to modify the script accordingly.
 
-    wget https://github.com/wavelab/mcptam/raw/master/scripts/ci_install.bash
-    chmod a+x ci_install.bash
-    ./ci_install.bash
+    $ wget https://github.com/wavelab/mcptam/raw/master/scripts/ci_install.bash
+    $ chmod a+x ci_install.bash
+    $ ./ci_install.bash
 
 It is also possible to install all necessary ROS components with ros_install.bash. Once complete, proceed to Section 4. below on camera calibration, or run MCPTAM using recorded data as described in Section 7.
  
@@ -36,74 +33,63 @@ Since MCPTAM is an extension of PTAM, we use the same image, math, and GUI libra
 **2.1 Install TooN**
 
 Get the latest version of TooN from the website (http://www.edwardrosten.com/cvd/toon.html). MCPTAM was developed with TooN v2.1 but also works with TooN v2.2. Installation is the usual configure, make, make install. There isn't really anything to make as it's just a bunch of headers. Follow the installation instructions on the target website.
-<pre>
-$ ./configure
-$ make
-$ sudo make install
-</pre>
+    $ ./configure
+    $ make
+    $ sudo make install
 
 **2.2 Install libCVD**
 
 Get the latest version of libCVD from the website (http://www.edwardrosten.com/cvd/). MCPTAM was developed with release 20121025. Installation is the usual procedure of configure, make, make install. Follow the installation instructions on the target website. The following options are recommended for configure:
-<pre>
-$ export CXXFLAGS=-D_REENTRANT
-$ ./configure --without-ffmpeg
-$ make
-$ sudo make install
-</pre>
+
+    $ export CXXFLAGS=-D_REENTRANT
+    $ ./configure --without-ffmpeg
+    $ make
+    $ sudo make install
 
 **2.3 Install GVars3**
 
 Get the latest version of GVars3 from the website (http://www.edwardrosten.com/cvd/gvars3.html). MCPTAM was developed with version 3.0. Installation is the usual procedure of configure, make, make install. Follow the installation instructions on the target website. The following options are recommended for configure:
-<pre>
-$ ./configure --disable-widgets
-$ make
-$ sudo make install
-</pre>
 
-&nbsp;
+    $ ./configure --disable-widgets
+    $ make
+    $ sudo make install
+
 
 ### 3. Building MCPTAM
 
 (It is assumed that you are using ROS Hydro and the Catkin build system)
 
 Set up the ROS environment.
-<pre>
-$ source /opt/ros/indigo/setup.bash
-</pre>
+    
+    $ source /opt/ros/indigo/setup.bash
 
 Create a Catkin workspace for the package or use one you've defined previously.
-<pre>
-$ mkdir -p ~/catkin_ws/src
-$ cd ~/catkin_ws/src/
-$ catkin_init_workspace
-</pre>
+
+    $ mkdir -p ~/catkin_ws/src
+    $ cd ~/catkin_ws/src/
+    $ catkin_init_workspace
 
 Set up your Catkin workspace.
-<pre>
-$ cd ~/catkin_ws/
-$ catkin_make
-$ source devel/setup.bash
-</pre>
+
+    $ cd ~/catkin_ws/
+    $ catkin_make
+    $ source devel/setup.bash
 
 Download the MCPTAM source code from the SVN repository or the packaged compressed files, and extract into the `catkin_ws/src/` folder of the workspace.
 
 Compile the MCPTAM source code with `catkin_make`.
-<pre>
-$ cd ~/catkin_ws/
-$ catkin_make
-</pre>
 
-&nbsp;
+    $ cd ~/catkin_ws/
+    $ catkin_make
+
 
 ### 4. Camera Intrinsic Calibration
 
 To calibrate the intrinsic parameters of the cameras for the Taylor camera model, run the `camera_calibrator` program in the `mcptam` package. 
 
 Create a folder in the MCPTAM path for saving these intrinsic calibrations.
-<pre>
-$ mkdir ~/catkin_ws/mcptam/calibrations/
-</pre>
+
+    $ mkdir ~/catkin_ws/mcptam/calibrations/
 
 An example launch file `launch/camera_calibrator_usb.launch` is given below:
 
@@ -126,9 +112,9 @@ An example launch file `launch/camera_calibrator_usb.launch` is given below:
 ```
 
 This launch file needs to be run with the name of the camera as the command-line parameter.
-<pre>
-$ roslaunch mcptam camera_calibrator_usb.launch camera_name:=camera1 device:=/dev/video0
-</pre>
+
+     $ roslaunch mcptam camera_calibrator_usb.launch camera_name:=camera1 device:=/dev/video0
+
 This will launch the calibrator using the camera at location `/dev/video0` with the camera name `camera1`.
 
 This `camera_calibrator` node will look for images on the topic `/<camera_name>/image_raw` and will attempt to save the calibrated parameters at the end with a call to the ROS service server at `/<camera_name>/set_camera_info`. Note that the default image topic is always `image_raw` for any of the programs in the `mcptam` package, so the above `<param>` tag was not necessary, it is there just as an example.
@@ -141,14 +127,12 @@ If you are using a camera with a very wide field of view, the checkerboard findi
 
 Run the `camera_calibrator` node for each of the cameras in your cluster. Make sure that each has a unique `<camera_name>`, which will identify it in the rest of the MCPTAM system.
 
-&nbsp;
 
 ### 5. Camera Extrinsic Calibration
 
 Once all the camera intrinsic parameters are calibrated, it's time to run the `pose_calibrator` to get the extrinsic parameters (translation and orientation of the cameras within the camera cluster). Create a folder for the extrinsic calibrations of the component cameras.
-<pre>
-$ mkdir ~/catkin_ws/src/mcptam/poses/
-</pre>
+
+    $ mkdir ~/catkin_ws/src/mcptam/poses/
 
 To run the `pose_calibrator`, an example `pose_calibrator.launch` file is below:
 
@@ -174,26 +158,26 @@ To run the `pose_calibrator`, an example `pose_calibrator.launch` file is below:
 ```
 
 This launches the `pose_calibrator` node using the camera group specified in the file `groups/<group_name>.yaml`. The groups of cameras that compose the cluster are specified in this file. A camera cluster consists of camera groups. Camera groups are made of individual component cameras that are to be synchronized in time. For example, to specify a camera cluster composed of two groups with two cameras each, the yaml file would be written:
-<pre>
----
-cam_group_list: [[camera1,camera2],[camera3,camera4]]
-</pre>
+    
+    ---
+    cam_group_list: [[camera1,camera2],[camera3,camera4]]
+
 where `camera1`, `camera2`, `camera3`, and `camera4` are the names of the four cameras in the cluster. As of writing, MCPTAM only fully supports clusters with a single camera group. Therefore, create the `groups` folder,
-<pre>
-$ mkdir ~/catkin_ws/src/mcptam/groups/
-</pre>
+
+    $ mkdir ~/catkin_ws/src/mcptam/groups/
+
 and the appropriate `group.yaml` file.
-<pre>
----
-cam_group_list: [[camera1,camera2,camera3,camera4]]
-</pre>
+
+    ---
+    cam_group_list: [[camera1,camera2,camera3,camera4]]
+
 
 The `pose_calibrator.launch` file will remap the `reset` service to `pose_calibrator/reset` (needed for internal implementation reasons). Setting the `image_transport` parameter to `compressed` means that we are subscribing to compressed images on the topic `cameraXYZ/image_raw/compressed`. The `pattern_width` and `pattern_height` parameters set the width and height of the checkerboard (_number of inside corners_, NOT the number of squares). The `square_size` parameter is the edge length of one checkerboard square in meters. The `kf_adaptive_thresh` parameter dictates whether we are using adaptive of fixed threshold for extracting image features. For calibration in a nice indoor environment it's best to use fixed thresholds. The `pose_out_file` parameter specifies the file to which the poses will be written. In this example, the optimized poses for the cameras are stored in the file `poses/poses.dat`. By default, the image topic will be `image_raw` and the intrinsic calibration topic will be `camera_info`. 
 
 To perform the actual calibration, the launch file can be run using:
-<pre>
-$ roslaunch mcptam pose_calibrator.launch group_name:=group
-</pre>
+
+    $ roslaunch mcptam pose_calibrator.launch group_name:=group
+
 
 Once running, point the first camera (image outlined in bright blue) at the checkerboard until it is found, then press [Spacebar]. Slowly translate the camera while keeping the checkerboard in view until the second KeyFrame is added to the map. During this initial translation the tracking is sensitive because it is tracking very few points (the checkerboard corners). After the second KeyFrame is added, a lot more points (including natural point features in the surrounding environment) get generated and tracking becomes more stable. Move the camera rig so that the second camera is now facing the checkerboard while the first camera builds and maintains track of its world map, then press [Spacebar] to bring the second camera into the map generated by the first camera. It should be initialized into the same map as the first and you should see coloured dots indicating found features pop up on the second camera's image right away. Continue this process until all cameras have been initialized, then move the rig around some more to collect extra data. 
 
@@ -202,23 +186,23 @@ Once all of the cameras are added into the same world map, it is important to ha
 When satisfied with the collected motion, press the [Optimize] button to calibrate the inter-camera poses. Allow the optimization to run for a good amount of time until the parameters stabilize and the residual error is sufficiently small. Once achieved, press the [Save Calib] button to write them out to the `poses.dat` file, as well as embedding the extrinsic calibration parameters into the camera's `camera_info` structure using the camera's `set_camera_info` service. This will write the parameters out to the individual camera calibration .yaml files.
 
 MCPTAM uses some of the extra matrices in the `camera_info` message to transmit the extrinsic calibration parameters alongside the intrinsic parameters and camera images. The rotation of a camera's coordinate frame with respect to the cluster coordinate frame is found in the `rectification_matrix` and the translation is found in the `projection_matrix`.
-<pre>
-sensor_msgs::CameraInfo infoMsg;
 
-Rotation = [ infoMsg.R[0] infoMsg.R[1] infoMsg.R[2] ]
-           [ infoMsg.R[3] infoMsg.R[4] infoMsg.R[5] ]
-           [ infoMsg.R[6] infoMsg.R[7] infoMsg.R[8] ]
+    sensor_msgs::CameraInfo infoMsg;
 
-translation = [ infoMsg.P[3]  ]
-              [ infoMsg.P[7]  ]
-              [ infoMsg.P[11] ]
-</pre>
+    Rotation = [ infoMsg.R[0] infoMsg.R[1] infoMsg.R[2] ]
+               [ infoMsg.R[3] infoMsg.R[4] infoMsg.R[5] ]
+               [ infoMsg.R[6] infoMsg.R[7] infoMsg.R[8] ]
+
+    translation = [ infoMsg.P[3]  ]
+                  [ infoMsg.P[7]  ]
+                  [ infoMsg.P[11] ]
+
 
 As a result, the `camera_info` messages used with MCPTAM in this way are incompatible with other ROS nodes which make use of these fields in the `camera_info` messages. It is therefore useful to store the camera .yaml files in the local `mcptam/calibrations` folder.
 
 You are now ready to use MCPTAM.
 
-&nbsp;
+
 
 ### 6. Running MCPTAM
 
@@ -282,25 +266,25 @@ MCPTAM operating on bagged data to get a sense for its capabilities.  A three ca
 To test your installation on bagged data, 
 
 1. Start roscore.
-	
-    roscore
+
+        roscore
 
 2. Open the terminal to make ros use the clock from the bag file, and not real time from your machine.
 
-    rosparam set use_sim_time true
+        rosparam set use_sim_time true
 
-3. Play the bag file from wherever it is saved.
+3. Play the bag file from wherever it is saved,
 
-    rosbag play --clock <bag_file.bag>    OR
-    rosbag play --clock * 
+        rosbag play --clock <bag_file.bag>   
 
-if there are chunked files in a directory.
+    or, if there are chunked files in a directory.
 
+        rosbag play --clock * 
 
 4. Launch MCPTAM from a terminal with the right group file.  Example group files are in the groups folder of MCPTAM source, need to match the cameras.
     
-    roslaunch mcptam mcptam.launch group_name:=cameras_1,2,3
+        roslaunch mcptam mcptam.launch group_name:=cameras_1,2,3
 
 5. Launch rviz to see the map points.
     
-    rosrun rviz rviz -d mcptam.rviz
+        rosrun rviz rviz -d mcptam.rviz
