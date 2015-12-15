@@ -1,12 +1,6 @@
-###Original
-_Created 26 July, 2013 -- Adam Harmat_  
-_Updated 2 April, 2014 -- Michael Tribou_  
-_Updated 12 February, 2015 -- Adam Harmat_
-***
-###Wavelab fork
-_Updated 20 July, 2015 -- Steven Waslander_
+_Updated 15 Dec, 2015 -- Steven Waslander_
 
-MCPTAM is maintain for Ubuntu 14.04 and ROS Indigo only.  The following instructions assume you have these two requirements met.
+MCPTAM is maintained for Ubuntu 14.04 and ROS Indigo only, although it REL 0.1.3 is known to work in Ubuntu 12.04 and ROS Hydro as well.  The following instructions assume you are working in Ubuntu 14.04 and ROS Indigo.
 
 The list of required ROS packages is given below:
 <pre>
@@ -28,46 +22,10 @@ As part of our Travis CI integration, it is now possible to install MCPTAM and a
     chmod a+x ci_install.bash
     ./ci_install.bash
 
+It is also possible to install all necessary ROS components with ros_install.bash. Once complete, proceed to Section 4. below on camera calibration, or run MCPTAM using recorded data as described in Section 7.
  
 
 ### 2. Prerequisites Installation
-You can install all prerequisites by running the following script as root. Alternatively you can install manually by going through sections 1.1 to 1.3.
-
-    #!/bin/bash
-    cd ~
-    mkdir mcptam_deps
-    cd mcptam_deps
-    
-    #TooN
-    wget http://www.edwardrosten.com/cvd/TooN-2.2.tar.gz
-    tar vxf TooN-2.2.tar.gz
-    cd TooN-2.2
-    ./configure
-    make
-    make install
-    cd ..
-    
-    #libcvd
-    wget http://www.edwardrosten.com/cvd/libcvd-20150407.tar.gz
-    tar vxf libcvd-20150407.tar.gz
-    cd libcvd-20150407
-    export CXXFLAGS=-D_REENTRANT
-    ./configure --without-ffmpeg
-    make
-    make install
-    cd ..
-    
-    #gvars3
-    wget http://www.edwardrosten.com/cvd/gvars-3.0.tar.gz
-    tar vxf gvars-3.0.tar.gz
-    cd gvars-3.0
-    ./configure --disable-widgets
-    make
-    make install
-    cd ../../
-    
-    rm -rf mcptam_deps
-
 Since MCPTAM is an extension of PTAM, we use the same image, math, and GUI libraries, namely libCVD, TooN, and GVars3. Installing libCVD, TooN and GVars3 the same process as for PTAM. The installation order matters and must follow:
 
 1. TooN
@@ -75,7 +33,7 @@ Since MCPTAM is an extension of PTAM, we use the same image, math, and GUI libra
 3. GVars3
 
 
-**1.1 Install TooN**
+**2.1 Install TooN**
 
 Get the latest version of TooN from the website (http://www.edwardrosten.com/cvd/toon.html). MCPTAM was developed with TooN v2.1 but also works with TooN v2.2. Installation is the usual configure, make, make install. There isn't really anything to make as it's just a bunch of headers. Follow the installation instructions on the target website.
 <pre>
@@ -84,7 +42,7 @@ $ make
 $ sudo make install
 </pre>
 
-**1.2 Install libCVD**
+**2.2 Install libCVD**
 
 Get the latest version of libCVD from the website (http://www.edwardrosten.com/cvd/). MCPTAM was developed with release 20121025. Installation is the usual procedure of configure, make, make install. Follow the installation instructions on the target website. The following options are recommended for configure:
 <pre>
@@ -94,7 +52,7 @@ $ make
 $ sudo make install
 </pre>
 
-**1.3 Install GVars3**
+**2.3 Install GVars3**
 
 Get the latest version of GVars3 from the website (http://www.edwardrosten.com/cvd/gvars3.html). MCPTAM was developed with version 3.0. Installation is the usual procedure of configure, make, make install. Follow the installation instructions on the target website. The following options are recommended for configure:
 <pre>
@@ -311,3 +269,38 @@ The extrinsic calibration is loaded from the file `poses/poses.dat` and overwrit
 
 Once the `mcptam` node is running, press [Spacebar] to start tracking. If you are subscribing to any camera groups with more than one camera in it, MCPTAM will wait until it receives data from one of these multi-camera groups before initializing using the stereo effect. If there is no field-of-view overlap between these images, MCPTAM will initialize immediately but requires sufficient motion (both translation and rotation) to converge to an accurate solution in map size and shape. Note that asynchronous operation of a cluster composed of several camera groups is a bit touchy and hasn't been as well tested as synchronous operation of several cameras or monocular operation.
 
+
+### 7. Running MCPTAM on Recorded (bagged) Data
+
+MCPTAM operating on bagged data to get a sense for its capabilities.  A three camera bagged dataset is available at [http://wavelab.uwaterloo.ca/sharedata/mcptam_test.tar.gz](http://wavelab.uwaterloo.ca/sharedata/mcptam_test.tar.gz). The data covers three seconds of a 5 minute flight, with the following data recorded:
+
+-Camera: 3x ximea cameras, captured in greyscale, at 900x600 pixel resolution (60Hz each) 
+-IMU: Microstain 3DM-GX3-25 (125 Hz).
+-RTK-GPS: Novatel OEM615 (50 Hz).
+-Standard GPS: Ublox LEA6 (10Hz).
+
+To test your installation on bagged data, 
+
+1. Start roscore.
+	
+    roscore
+
+2. Open the terminal to make ros use the clock from the bag file, and not real time from your machine.
+
+    rosparam set use_sim_time true
+
+3. Play the bag file from wherever it is saved.
+
+    rosbag play --clock <bag_file.bag>    OR
+    rosbag play --clock * 
+
+if there are chunked files in a directory.
+
+
+4. Launch MCPTAM from a terminal with the right group file.  Example group files are in the groups folder of MCPTAM source, need to match the cameras.
+    
+    roslaunch mcptam mcptam.launch group_name:=cameras_1,2,3
+
+5. Launch rviz to see the map points.
+    
+    rosrun rviz rviz -d mcptam.rviz
