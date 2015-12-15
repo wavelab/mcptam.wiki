@@ -5,14 +5,13 @@
 * Develop and integrate gimballed MCPTAM (for gimballed camera integration project)
 * Integrate GPS/INS measurements into tracker (for integrity monitoring project)
 * Add/modularize camera models, to enable incorporation of pinhole, atan models
-* Enable different point parametrizations, including cartesian
-* Decompose tracker.cc to clean it up and enable easier modification
 
 ### Top priorities for new members 
 * Redo feature extraction and matching frontend to use OpenCV
 * Add better motion models and an EKF to the tracker 
 * Add an EKF to the tracker to exploit the new GPS/INS measurements
 * Integrate GTSAM and CERES as alternate backends to g2o
+* Decompose tracker.cc to clean it up and enable easier modification
 
 ### Future Improvements to be assigned at some point in the future.
 
