@@ -258,10 +258,10 @@ Once the `mcptam` node is running, press [Spacebar] to start tracking. If you ar
 
 MCPTAM operating on bagged data to get a sense for its capabilities.  A three camera bagged dataset is available at [http://wavelab.uwaterloo.ca/sharedata/mcptam_test.tar.gz](http://wavelab.uwaterloo.ca/sharedata/mcptam_test.tar.gz). The data covers three seconds of a 5 minute flight, with the following data recorded:
 
--Camera: 3x ximea cameras, captured in greyscale, at 900x600 pixel resolution (60Hz each) 
--IMU: Microstain 3DM-GX3-25 (125 Hz).
--RTK-GPS: Novatel OEM615 (50 Hz).
--Standard GPS: Ublox LEA6 (10Hz).
+- Camera: 3x ximea cameras, captured in greyscale, at 900x600 pixel resolution (60Hz each). 
+- IMU: Microstain 3DM-GX3-25 (125 Hz).
+- RTK-GPS: Novatel OEM615 (50 Hz).
+- Standard GPS: Ublox LEA6 (10Hz).
 
 To test your installation on bagged data, 
 
