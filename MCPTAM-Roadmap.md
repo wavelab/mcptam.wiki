@@ -21,7 +21,6 @@
 * Remove all PTAM code, requires front end rewrite.
 * Confirm reliance on suitesparse for g2o is not an issue 
 * Ensure all licenses are BSD or better
-* Remove dependency on PCL for point visualization in rviz
 * Successfully port to future ros versions particularly ROS indigo on Ubuntu 14.04
 
 #### Front End Performance
