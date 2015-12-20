@@ -283,7 +283,7 @@ To test your installation on bagged data,
     
         roslaunch mcptam mcptam.launch group_name:=cameras_1,2,3
 
-Note: If mcptam fails to launch its GUI at this point, check the mcptam.launch file parameters to confirm that the image_transport parameter is set to compressed.
+    Note: If mcptam fails to launch its GUI at this point, check the mcptam.launch file parameters to confirm that the image_transport parameter is set to compressed.
 
 5. Launch rviz to see the map points.
     
