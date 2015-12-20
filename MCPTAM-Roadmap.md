@@ -4,14 +4,14 @@ We are building the next version of MCPTAM, and will focus on a few core improve
 
 As this is an ambitious project for our lab, it needs an ambitious name: **Project LaserTitan**. 
 
-Project LaserTitan will proceed in two phases:
+Project LaserTitan will proceed in three phases:
 
 ### MCPTAM V2.0   
 
 A nominal proof of concept phase with the major modifications included.  
-* EKF tracker which handles multi-camera measurement bundles 
 * Fast feature detection and KLT matching from OpenCV 
 * Cartesian and IDP feature parametrizations 
+* EKF tracker which handles multi-camera measurement bundles 
 * Additive pose/feature updates in SE(3)  
 * Simple keyframe selection 
 * GTSAM backend 
@@ -32,6 +32,15 @@ An expanded code base  to include current research projects.
 * Add sparse VO
 * Add dense tracking and depth estimation
 * Add Ceres and g2o if performance is better/different. 
+
+### MCPTAM V4.0
+The emphasis in the final stage of Project LaserTitan will be robustness.  
+* Integrity monitoring of different sensor contributions to tracking
+* Outlier rejection and cost function robustification
+* Robust backend tuning
+* Tracking failure recovery
+* Mapping failure recovery
+
 
 ### MCPTAM V1.0 Future Changelist and Prioritization 
 
