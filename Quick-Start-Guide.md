@@ -256,12 +256,10 @@ Once the `mcptam` node is running, press [Spacebar] to start tracking. If you ar
 
 ### 7. Running MCPTAM on Recorded (bagged) Data
 
-MCPTAM operating on bagged data to get a sense for its capabilities.  A three camera bagged dataset is available at [http://wavelab.uwaterloo.ca/sharedata/TravisCI/mcptam_test.tar.gz](http://wavelab.uwaterloo.ca/sharedata/TravisCI/mcptam_test.tar.gz). The 177 MB data file covers three seconds of a 5 minute flight, with the following data recorded:
+MCPTAM operating on bagged data to get a sense for its capabilities.  A three camera bagged dataset is available at [http://wavelab.uwaterloo.ca/sharedata/TravisCI/Flight_Arena.bag](http://wavelab.uwaterloo.ca/sharedata/TravisCI/Flight_Arena.bag). The 431 MB data file covers a one minute test in our motion capture studio, with the following data recorded:
 
 - Camera: 3x ximea cameras, captured in greyscale, at 900x600 pixel resolution (60Hz each). 
 - IMU: Microstain 3DM-GX3-25 (125 Hz).
-- RTK-GPS: Novatel OEM615 (50 Hz).
-- Standard GPS: Ublox LEA6 (10Hz).
 
 To test your installation on bagged data, 
 
@@ -284,6 +282,8 @@ To test your installation on bagged data,
 4. Launch MCPTAM from a terminal with the right group file.  Example group files are in the groups folder of MCPTAM source, need to match the cameras.
     
         roslaunch mcptam mcptam.launch group_name:=cameras_1,2,3
+
+Note: If mcptam fails to launch its GUI at this point, check the mcptam.launch file parameters to confirm that the image_transport parameter is set to compressed.
 
 5. Launch rviz to see the map points.
     
