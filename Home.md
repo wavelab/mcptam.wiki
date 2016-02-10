@@ -22,9 +22,14 @@ $ git checkout REL-0.1.3
 
 The latest source can be checked out of the GitHub repository at https://github.com/wavelab/mcptam.git. This is the master branch, and so should be fully functional at all times.  Please report any issues you have when using it.
 
-### Getting-Started Guide
 
-To get started, visit the [Quick-Start Guide](Quick-Start-Guide).
+### Installation
+
+To get started and test out MCPTAM on recorded (bagged) data, visit the [Quick-Start Guide](Quick-Start-Guide).
+
+To install manually, see [Detailed Installation Guide](Detailed Installation Guide).
+
+To use the intrinsic and extrinsic Taylor model camera calibration tools, see [Camera Calibration](Camera Calibration).
 
 It is possible to run MCPTAM in a Client-Server configuration where the client tracks the real-time pose of the cluster with respect to the map which is generated on the server. See this [Client/Server Guide](Client-Server-Guide).
 
