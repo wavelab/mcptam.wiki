@@ -8,19 +8,17 @@ The list of required ROS packages is given below:
 
 If you would like to use USB cameras that run using the `uvc_camera` node:
 
-    $ sudo apt-get install ros-indigo-uvc-camerawget https://github.com/wavelab/mcptam/raw/master/scripts/mcptam_install.bash
-
+    $ sudo apt-get install ros-indigo-uvc-camera
 
 ### 1. Script installation
 
 As part of our Travis CI integrawget https://github.com/wavelab/mcptam/raw/master/scripts/ci_install.bashtion, it is now possible to install MCPTAM and all its dependencies with one script.  Note that the script assumes a clean install, and therefore creates a catkin workspace as part of the process.  If you have one already, be sure to modify the script accordingly.
 
-    $ wget https://github.com/wavelab/mcptam/raw/master/scripts/ci_install.bash
+    $ wget https://github.com/wavelab/mcptam/raw/master/scripts/mcptam_install.bash
     $ chmod a+x mcptam_install.bash
     $ ./mcptam_install.bash
 
 It is also possible to install all necessary ROS components with ros_install.bash. Once complete, proceed to Section 4. below on camera calibration, or run MCPTAM using recorded data as described in Section 7.
- wget https://github.com/wavelab/mcptam/raw/master/scripts/ci_install.bash
 
 ### 2. Prerequisites Installation
 Since MCPTAM is an extension of PTAM, we use the same image, math, and GUI libraries, namely libCVD, TooN, and GVars3. Installing libCVD, TooN and GVars3 the same process as for PTAM. The installation order matters and must follow:
