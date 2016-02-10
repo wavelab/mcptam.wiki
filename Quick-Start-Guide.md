@@ -4,29 +4,29 @@ MCPTAM is maintained for Ubuntu 14.04 and ROS Indigo only, although it REL 0.1.3
 
 The list of required ROS packages is given below:
 
-    $ sudo apt-get install ros-indigo-image-transport ros-indigo-image-transport-plugins ros-indigo-pcl-ros ros-indigo-libg2o
+    sudo apt-get install ros-indigo-image-transport ros-indigo-image-transport-plugins ros-indigo-pcl-ros ros-indigo-libg2o
 
 If you would like to use USB cameras that run using the `uvc_camera` node:
 
-    $ sudo apt-get install ros-indigo-uvc-camera
+    sudo apt-get install ros-indigo-uvc-camera
 
 ### 1. Script installation
 
 As part of our Travis CI integration, it is now possible to install MCPTAM and all its dependencies with one script.  Note that the script assumes a clean install, and therefore creates a catkin workspace as part of the process.  If you have one already, be sure to modify the script accordingly.
 
-First, move to the location you'd like to create your catkin workspace (usually \home\username\)
+1. Move to the location you'd like to create your catkin workspace (usually \home\username\)
  
     cd ~
 
-Next, grab the mcptam install script from the repository
+2. Grab the mcptam install script from the repository
 
     wget https://github.com/wavelab/mcptam/raw/master/scripts/mcptam_install.bash
 
-Convert the script to be executable 
+3. Convert the script to be executable 
 
     chmod a+x mcptam_install.bash
 
-And finally run it    
+4 . And finally run it    
 
      ./mcptam_install.bash
 
