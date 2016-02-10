@@ -30,6 +30,7 @@ As part of our Travis CI integration, it is now possible to install MCPTAM and a
 
         ./mcptam_install.bash
 
+
 It is also possible to install all necessary ROS components with ros_install.bash, located in the same repository directory, in the same way.
 
 ### 2. Running MCPTAM on Recorded (bagged) Data
