@@ -14,11 +14,23 @@ If you would like to use USB cameras that run using the `uvc_camera` node:
 
 As part of our Travis CI integration, it is now possible to install MCPTAM and all its dependencies with one script.  Note that the script assumes a clean install, and therefore creates a catkin workspace as part of the process.  If you have one already, be sure to modify the script accordingly.
 
-    $ wget https://github.com/wavelab/mcptam/raw/master/scripts/mcptam_install.bash
-    $ chmod a+x mcptam_install.bash
-    $ ./mcptam_install.bash
+First, move to the location you'd like to create your catkin workspace (usually \home\username\)
+ 
+    cd ~
 
-It is also possible to install all necessary ROS components with ros_install.bash. 
+Next, grab the mcptam install script from the repository
+
+    wget https://github.com/wavelab/mcptam/raw/master/scripts/mcptam_install.bash
+
+Convert the script to be executable 
+
+    chmod a+x mcptam_install.bash
+
+And finally run it    
+
+     ./mcptam_install.bash
+
+It is also possible to install all necessary ROS components with ros_install.bash, located in the same repository directory, in the same way.
 
 ### 2. Running MCPTAM on Recorded (bagged) Data
 
