@@ -16,19 +16,19 @@ As part of our Travis CI integration, it is now possible to install MCPTAM and a
 
 1. Move to the location you'd like to create your catkin workspace (usually \home\username\)
  
-    cd ~
+        cd ~
 
 2. Grab the mcptam install script from the repository
 
-    wget https://github.com/wavelab/mcptam/raw/master/scripts/mcptam_install.bash
+        wget https://github.com/wavelab/mcptam/raw/master/scripts/mcptam_install.bash
 
 3. Convert the script to be executable 
 
-    chmod a+x mcptam_install.bash
+        chmod a+x mcptam_install.bash
 
 4 . And finally run it    
 
-     ./mcptam_install.bash
+        ./mcptam_install.bash
 
 It is also possible to install all necessary ROS components with ros_install.bash, located in the same repository directory, in the same way.
 
