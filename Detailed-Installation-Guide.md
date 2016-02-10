@@ -69,3 +69,52 @@ Compile the MCPTAM source code with `catkin_make`.
     $ cd ~/catkin_ws/
     $ catkin_make
 
+### 3. Running MCPTAM
+
+Here is an example launch file for the @mcptam@ node.
+
+```xml
+<launch>
+<!-- mcptam node -->
+<node name="mcptam" pkg="mcptam" type="mcptam" clear_params="true" output="screen">
+  <rosparam command="load" file="$(find mcptam)/groups/$(arg group_name).yaml" />
+  <remap from="reset" to="mcptam/reset" />
+  <param name="image_transport" type="string" value="compressed"/>
+
+  <param name="get_pose_separately" type="bool" value="false" />
+
+  <param name="mkf_distance_mean_diff_fraction" type="double" value="0.5" /> 
+  <param name="mm_max_scaled_mkf_dist" type="double" value="0.3" />
+  <param name="mm_outlier_multiplier" type="double" value="1.1" />
+  <param name="mm_init_cov_thresh" type="double" value="1.0" />
+</node>
+</launch>
+```
+
+This file will launch the `mcptam` node and load the camera groups from the `groups/<group_name>.yaml` file. The parameter `get_pose_separately` being `false` specifies that the `camera_info` messages from the cameras will contain the extrinsic calibration parameters in the messages themselves.
+
+Another example of a launch file is presented, which loads the extrinsic calibration parameters from a file instead of from the `camera_info` messages.
+
+```xml
+<launch>
+<!-- mcptam node -->
+<node name="mcptam" pkg="mcptam" type="mcptam" clear_params="true" output="screen">
+  <rosparam command="load" file="$(find mcptam)/groups/$(arg group_name).yaml" />
+  <remap from="reset" to="mcptam/reset" />
+  <param name="image_transport" type="string" value="compressed"/>
+
+  <param name="get_pose_separately" type="bool" value="false" />
+  <param name="camera_pose_file" type="string" value="$(find mcptam)/poses/poses.dat" />
+
+  <param name="mkf_distance_mean_diff_fraction" type="double" value="0.5" /> 
+  <param name="mm_max_scaled_mkf_dist" type="double" value="0.3" />
+  <param name="mm_outlier_multiplier" type="double" value="1.1" />
+  <param name="mm_init_cov_thresh" type="double" value="1.0" />
+</node>
+</launch>
+```
+
+The extrinsic calibration is loaded from the file `poses/poses.dat` and overwrites the pose extracted from the `camera_info` message for each camera.
+
+Once the `mcptam` node is running, press [Spacebar] to start tracking. If you are subscribing to any camera groups with more than one camera in it, MCPTAM will wait until it receives data from one of these multi-camera groups before initializing using the stereo effect. If there is no field-of-view overlap between these images, MCPTAM will initialize immediately but requires sufficient motion (both translation and rotation) to converge to an accurate solution in map size and shape. Note that asynchronous operation of a cluster composed of several camera groups is a bit touchy and hasn't been as well tested as synchronous operation of several cameras or monocular operation.
+
