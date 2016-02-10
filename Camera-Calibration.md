@@ -1,4 +1,4 @@
-### Camera Intrinsic Calibration
+### 1. Camera Intrinsic Calibration
 
 To calibrate the intrinsic parameters of the cameras for the Taylor camera model, run the `camera_calibrator` program in the `mcptam` package. 
 
@@ -43,7 +43,7 @@ If you are using a camera with a very wide field of view, the checkerboard findi
 Run the `camera_calibrator` node for each of the cameras in your cluster. Make sure that each has a unique `<camera_name>`, which will identify it in the rest of the MCPTAM system.
 
 
-### 5. Camera Extrinsic Calibration
+### 2. Camera Extrinsic Calibration
 
 Once all the camera intrinsic parameters are calibrated, it's time to run the `pose_calibrator` to get the extrinsic parameters (translation and orientation of the cameras within the camera cluster). Create a folder for the extrinsic calibrations of the component cameras.
 
