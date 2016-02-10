@@ -1,4 +1,4 @@
-### 4. Camera Intrinsic Calibration
+### Camera Intrinsic Calibration
 
 To calibrate the intrinsic parameters of the cameras for the Taylor camera model, run the `camera_calibrator` program in the `mcptam` package. 
 
