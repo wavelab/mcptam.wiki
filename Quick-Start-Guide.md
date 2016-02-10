@@ -12,7 +12,7 @@ If you would like to use USB cameras that run using the `uvc_camera` node:
 
 ### 1. Script installation
 
-As part of our Travis CI integrawget https://github.com/wavelab/mcptam/raw/master/scripts/ci_install.bashtion, it is now possible to install MCPTAM and all its dependencies with one script.  Note that the script assumes a clean install, and therefore creates a catkin workspace as part of the process.  If you have one already, be sure to modify the script accordingly.
+As part of our Travis CI integration, it is now possible to install MCPTAM and all its dependencies with one script.  Note that the script assumes a clean install, and therefore creates a catkin workspace as part of the process.  If you have one already, be sure to modify the script accordingly.
 
     $ wget https://github.com/wavelab/mcptam/raw/master/scripts/mcptam_install.bash
     $ chmod a+x mcptam_install.bash
@@ -254,7 +254,7 @@ Once the `mcptam` node is running, press [Spacebar] to start tracking. If you ar
 
 ### 7. Running MCPTAM on Recorded (bagged) Data
 
-MCPTAM operating on bagged data to get a sense for its capabilities.  A three camera bagged dataset is available at [http://wavelab.uwaterloo.ca/sharedata/TravisCI/Flight_Arena.bag](http://wavelab.uwaterloo.ca/sharedata/TravisCI/Flight_Arena.bag). The 431 MB data file covers a one minute test in our motion capture studio, with the following data recorded:
+It is possible to run MCPTAM on bagged data to get a sense for its capabilities.  A three camera bagged dataset is available at [http://wavelab.uwaterloo.ca/sharedata/TravisCI/Flight_Arena.bag](http://wavelab.uwaterloo.ca/sharedata/TravisCI/Flight_Arena.bag). The 431 MB data file covers a one minute test in our motion capture studio, with the following data recorded:
 
 - Camera: 3x ximea cameras, captured in greyscale, at 900x600 pixel resolution (60Hz each). 
 - IMU: Microstain 3DM-GX3-25 (125 Hz).
@@ -272,10 +272,6 @@ To test your installation on bagged data,
 3. Play the bag file from wherever it is saved,
 
         rosbag play --clock <bag_file.bag>   
-
-    or, if there are chunked files in a directory.
-
-        rosbag play --clock * 
 
 4. Launch MCPTAM from a terminal with the right group file.  Example group files are in the groups folder of MCPTAM source, need to match the cameras.
     
