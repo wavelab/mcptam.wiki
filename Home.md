@@ -22,6 +22,20 @@ $ git checkout REL-0.1.3
 
 The latest source can be checked out of the GitHub repository at https://github.com/wavelab/mcptam.git. This is the master branch, and so should be fully functional at all times.  Please report any issues you have when using it.
 
+### Related Publications
+
+[1] A Harmat, M Trentini, and I Sharf. Multi-Camera Tracking and Mapping for Unmanned Aerial Vehicles in Unstructured Environments. In _Journal of Intelligent and Robotic Systems_, August 2014. ([pdf](http://link.springer.com/article/10.1007/s10846-014-0085-y)) ([bib]
+(bib_harmat_2014)).
+
+[2]      Michael J. Tribou, Adam Harmat, David W.L. Wang, Inna Sharf, and Steven L. Waslander.  Multi-camera parallel tracking and mapping with non-overlapping fields of view. In _The International Journal of Robotics Research_, 34(12):1480-1500, October 2015. doi:10.1177/0278364915571429.  ([pdf](http://ijr.sagepub.com/content/34/12/1480.full.pdf+html)) ([bib](bib_tribou_2014_rpeunmc))
+
+&nbsp;
+
+### Videos
+
+[Videos of MCPTAM running on video streams from a Quadrotor UAV](http://www.youtube.com/playlist?list=PLTiOdWPWjN1wpDWDnFCpcifjB-F3u8gn7)
+
+&nbsp;
 
 ### Installation
 
@@ -72,20 +86,6 @@ A more detailed system architecture description can be found [here.](http://gith
 
 &nbsp;
 
-### Related Publications
-
-[1] A Harmat, M Trentini, and I Sharf. Multi-Camera Tracking and Mapping for Unmanned Aerial Vehicles in Unstructured Environments. In _Journal of Intelligent and Robotic Systems_, August 2014. ([pdf](http://link.springer.com/article/10.1007/s10846-014-0085-y)) ([bib]
-(bib_harmat_2014)).
-
-[2]      Michael J. Tribou, Adam Harmat, David W.L. Wang, Inna Sharf, and Steven L. Waslander.  Multi-camera parallel tracking and mapping with non-overlapping fields of view. In _The International Journal of Robotics Research_, 34(12):1480-1500, October 2015. doi:10.1177/0278364915571429.  ([pdf](http://ijr.sagepub.com/content/34/12/1480.full.pdf+html)) ([bib](bib_tribou_2014_rpeunmc))
-
-&nbsp;
-
-### Videos
-
-[Videos of MCPTAM running on video streams from a Quadrotor UAV](http://www.youtube.com/playlist?list=PLTiOdWPWjN1wpDWDnFCpcifjB-F3u8gn7)
-
-&nbsp;
 
 ### License
 
