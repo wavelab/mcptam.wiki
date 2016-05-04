@@ -1,22 +1,32 @@
-_Updated 10 Feb, 2016 -- Steven Waslander_
+_Updated 3 May, 2016 -- Steven Waslander_
 
-MCPTAM is maintained for Ubuntu 14.04 and ROS Indigo only, although it REL 0.1.3 is known to work in Ubuntu 12.04 and ROS Hydro as well.  The following instructions assume you are working in Ubuntu 14.04 and ROS Indigo.
+### 1. Environment setup
 
-The list of required ROS packages is given below:
+MCPTAM is maintained for Ubuntu 14.04 and ROS Indigo only, although its REL 0.1.3 is known to work in Ubuntu 12.04 and ROS Hydro as well.  The following instructions assume you are working in Ubuntu 14.04 and ROS Indigo.
+
+The necessary ROS dependencies include: roscpp, image_transport, sensor_msgs, cv_bridge, geometry_msgs, tf, message_filters, std_msgs, std_srvs, visualization_msgs, dynamic_reconfigure, pcl_ros, message_generation, libg2o.
+
+The non-standard ROS packages can be installed with apt-get:
 
     sudo apt-get install ros-indigo-image-transport ros-indigo-image-transport-plugins ros-indigo-pcl-ros ros-indigo-libg2o
 
-If you would like to use USB cameras that run using the `uvc_camera` node:
+Although not part of the default install, if you would like to use USB cameras that run using the `uvc_camera` node:
 
     sudo apt-get install ros-indigo-uvc-camera
 
-### 1. Script installation
+The list of non-ROS dependencies include: boost, suitesparse, blas, lapack, toon, openCV, libcvd, openGL, freeglut3 and gvars3. These dependencies are all managed as part of the script installation below.
 
-As part of our Travis CI integration, it is now possible to install MCPTAM and all its dependencies with one script.  Note that the script assumes a clean install, and therefore creates a catkin workspace as part of the process.  If you have one already, be sure to modify the script accordingly.
 
-1. Move to the location you'd like to create your catkin workspace (usually \home\username\)
+
+### 2. MCPTAM Script installation
+
+As part of our Travis CI integration, it is now possible to install MCPTAM and its dependencies with one script.  Note that the script assumes no prior install of MCPTAM, and that a properly configured catkin workspace directory is provided. If you don't have a catkin workspace, follow [these instructions](http://wiki.ros.org/catkin/Tutorials/create_a_workspace)  to set it up.
+
+To use the script for installation: 
+
+1. Move to the location you've created your catkin workspace (usually /home/username/catkin_ws)
  
-        cd ~
+        cd ~/catkin_ws
 
 2. Grab the mcptam install script from the repository
 
@@ -26,14 +36,17 @@ As part of our Travis CI integration, it is now possible to install MCPTAM and a
 
         chmod a+x mcptam_install.bash
 
-4 . And finally run it    
+4 . And finally run it specifying the catkin_ws directory as an argument. If run from within catkin_ws:    
 
-        ./mcptam_install.bash
+        ./mcptam_install.bash .
+
+or if run from elsewhere:
+
+        ./mcptam_install.bash /home/username/catkin_ws
 
 
-It is also possible to install all necessary ROS components with ros_install.bash, located in the same repository directory, in the same way.
 
-### 2. Running MCPTAM on Recorded (bagged) Data
+### 3. Running MCPTAM on Recorded (bagged) Data
 
 It is possible to run MCPTAM on bagged data to get a sense for its capabilities.  A three camera bagged dataset is available at [http://wavelab.uwaterloo.ca/sharedata/TravisCI/Flight_Arena.bag](http://wavelab.uwaterloo.ca/sharedata/TravisCI/Flight_Arena.bag). The 431 MB data file covers a one minute test in our motion capture studio, with the following data recorded:
 
