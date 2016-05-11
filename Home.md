@@ -69,9 +69,9 @@ If there is not sufficient FOV overlap to fully initialize the system in this wa
 
 &nbsp;
 
-## System Architecture
+## MCPTAM Roadmap
 
-A more detailed system architecture description can be found [here.](http://github.com/wavelab/mcptam/wiki/MCPTAM-Architecture).
+A detailed system architecture description for the next major release of MCPTAM and a roadmap for future development ar be found [here.](http://github.com/wavelab/mcptam/wiki/MCPTAM-Roadmap).
 
 ### Authors
 
