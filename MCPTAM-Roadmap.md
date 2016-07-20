@@ -6,7 +6,7 @@ As this is an ambitious project for our lab, it needs an ambitious name: **Proje
 
 Project LaserTitan will proceed in three phases:
 
-### MCPTAM V2.0   
+### LaserTitan 1.0  
 
 A nominal proof of concept phase with the major modifications included.  
 * Fast feature detection and KLT matching from OpenCV 
@@ -22,7 +22,7 @@ A nominal proof of concept phase with the major modifications included.
 * Maintain tracker/mapper independence to run on separate computers 
 * Identify and test options for parallelization (GPU usage)
 
-### MCPTAM V3.0  
+### LaserTitan 2.0
 
 An expanded code base  to include current research projects.  
 * Extend EKF tracker to include multi-sensor measurement bundles  
@@ -33,7 +33,7 @@ An expanded code base  to include current research projects.
 * Add dense tracking and depth estimation
 * Add Ceres and g2o if performance is better/different. 
 
-### MCPTAM V4.0
+### LaserTitan 3.0
 The emphasis in the final stage of Project LaserTitan will be robustness.  
 * Integrity monitoring of different sensor contributions to tracking
 * Outlier rejection and cost function robustification
@@ -42,16 +42,15 @@ The emphasis in the final stage of Project LaserTitan will be robustness.
 * Mapping failure recovery
 
 
-### MCPTAM V1.0 Future Changelist and Prioritization 
+### MCPTAM 1.0 Final Changelist
 
 Simultaneously to Project LaserTitan, we will also continue to develop current research improvements for MCPTAM 1.0 as is.  This will allow us to continue to publish while bringing new students up to speed on the newer codebase.
 
 ### Top Priorities for current team 
 * Integrate CPER keyframe selection as an option (for keyframe selection project)
 * Develop and integrate gimballed MCPTAM (for gimballed camera integration project)
-* Integrate GPS/INS measurements into tracker (for integrity monitoring project)
-* Add/modularize camera models, to enable incorporation of pinhole, atan models
-
+* Add the ability to change feature type using OpenCV feature detection
+* Add option to use GTSAM backend
 
 #### Archived List of Future Improvements to be included in Project LaserTitan
 
@@ -62,15 +61,18 @@ Simultaneously to Project LaserTitan, we will also continue to develop current r
 * Ensure all licenses are BSD or better
 
 ##### Front End Performance
+
 ###### Features
 * Ability to switch between feature types (SIFT, SURF, GPU-SURF, CENSURE, DAISY, ORB, all OpenCV options)
 * Improve use of features with poor depth, features at infinity
 * Robustify pruning and management of features
 * Add outlier rejection - parity/ransac on features
 * Point parametrizations
+
 ###### Cameras
 * Template the camera model so we can swap between Taylor, atan and pinhole.
 * Use sparse visual odometry too, not just features in the map
+
 ###### Tracker
 * Update map data during tracking, and maintain additional feature parameters to be used in backend
 * Tracker should be upgraded to EKF with interchangeable motion models.
