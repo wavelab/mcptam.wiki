@@ -13,32 +13,35 @@
     * Fully understand the patch warping and matching classes.
 * Melissa: Suggested we need evaluation methods for the features, and the ability to switch features in MCPTAM.
     * Add in feature selection from OpenCV as a parameter in MCPTAM.
-    * Fully understand the patch warping and matching classes.
 
 ##Back End - Arun
-* Arun: Combining different projects, Neptec using g2o as well, created base class to add edges/nodes.  Can now create derived classes for g2o and gtsam. Works for g2o, gtsam in progress
-    * Complete gtsam derived class for Neptec code
-    * Investigate base class definition requirements for mcptam
+* Arun: Combining different projects, Neptec using g2o as well, created base class to add edges/nodes.  
+    * Create abstract class to enable switching of backends
+    * Create derived classes for g2o and test.
     * Understand MCPTAM specific factors and how to implement in GTSAM
-
+    * Create derived classes for gtsam and test.
+  
 ##Tracker - Saba / Mohamed
-* Saba: Making solid progress on the EKF. Main framework in place, implement specific functions 
-     * Finalize linearization of f, g, h functions
-     * Clean up handling of noise.
+* Saba: EKF now coded. Need initializations for IMU biases, done with Allan covariance method
+    *  Saba to test it all out.
 
-* Mohamed: IMU only calibration, IMU-camera calibration project initiated.  Kelly and Furgale work reviewed 
+* Mohamed: IMU only calibration, IMU-camera calibration project initiated.  
+    * Mohamed to define the dataset and the initializations. 
     * IMU specific calibration run allan variance to have an initial estimate of the noise. 
     * Look at Taylor camera details
     * Investigate online estimation of intrinsic calibration, talk to Arun.
 
 ##Husky Demo - Stan
-* Arun: Ximea cameras ordered. Lenses ordered, should all be here in a week-ish.
-* Stan: Waiting for cameras to arrive prior to starting. 
+* Arun: Ximea cameras ordered. Lenses ordered, should all be here this week. Cheaper lenses may be slower. Spare lenses identified, can be used until cheap ones arrive.
+* Stan: Rig construction to commence immediately.
     * Build the rig
     * Investigate the requirements for odometry integration, and get started
         * Improve prediction using odometry input
         * Filter pose estimates based on odometry threshold
     * Come up with a reasonable estimate for when the demo can be ready. Add two weeks.
+    * Import the blueprint for E5 into gmapping, and fix initialization. 
+    * Define initialization method for aligning blueprint map and MCPTAM solution.
+    * Possibly compare AMCL solution and MCPTAM and blueprint in visualization.
 
 ## NCFRN Dataset
 * Arun: Calibration for ground truth on the Waterloo test set to get calibration for GPS to camera.
