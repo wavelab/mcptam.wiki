@@ -1,12 +1,10 @@
-#MCPTAM Active Issues
-
-## Improvements
+## MCPTAM Improvements
 * Saba: CPER branch almost ready, latest tests confirm merged codes work as expected.
     * Finalize simple solution for annoying delay issue.
     * Merge current changes into CPER branch.
     * Final code review and merge into master.
 
-##Front End - Melissa / Jason
+## LaserTitatn Front End - Melissa / Jason
 * Jason: Working with ROS/OpenCV checking out features, tried out Harris, Shi-Tomasi, more to try.
     * Evaluation of descriptors, reading some papers
     * Defining metrics for evaluation
@@ -14,14 +12,14 @@
 * Melissa: Suggested we need evaluation methods for the features, and the ability to switch features in MCPTAM.
     * Add in feature selection from OpenCV as a parameter in MCPTAM.
 
-##Back End - Arun
+## LaserTitan Back End - Arun
 * Arun: Combining different projects, Neptec using g2o as well, created base class to add edges/nodes.  
     * Create abstract class to enable switching of backends
     * Create derived classes for g2o and test.
     * Understand MCPTAM specific factors and how to implement in GTSAM
     * Create derived classes for gtsam and test.
   
-##Tracker - Saba / Mohamed
+## LaserTitan Tracker - Saba / Mohamed
 * Saba: EKF now coded. Need initializations for IMU biases, done with Allan covariance method
     *  Saba to test it all out.
 
@@ -31,7 +29,7 @@
     * Look at Taylor camera details
     * Investigate online estimation of intrinsic calibration, talk to Arun.
 
-##Husky Demo - Stan
+## MCPTAM Husky Demo - Stan
 * Arun: Ximea cameras ordered. Lenses ordered, should all be here this week. Cheaper lenses may be slower. Spare lenses identified, can be used until cheap ones arrive.
 * Stan: Rig construction to commence immediately.
     * Build the rig
