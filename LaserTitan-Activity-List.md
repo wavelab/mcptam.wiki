@@ -4,7 +4,7 @@
     * Merge current changes into CPER branch.
     * Final code review and merge into master.
 
-## LaserTitatn Front End - Melissa / Jason
+## LaserTitan Front End - Melissa / Jason
 * Jason: Working with ROS/OpenCV checking out features, tried out Harris, Shi-Tomasi, more to try.
     * Evaluation of descriptors, reading some papers
     * Defining metrics for evaluation
