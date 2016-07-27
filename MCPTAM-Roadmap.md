@@ -2,7 +2,7 @@
 
 We are building the next version of MCPTAM, and will focus on a few core improvements to help with future research project intergration.  Foremost is a modularization of the code through top-down architecture design, so contributions can be made to every aspect of the code, or new packages from other sources can be easily integrated.  Second is removal of the GPL licensing in favour of BSD, to aid adoption by our partners.  Third is replacement of PTAM dependencies such as TooN, libCVD and gvars3 with more common tools such as OpenCV, eigen and rqt.
 
-As this is an ambitious project for our lab, it needs an ambitious name: **Project LaserTitan**. To see the list of active development topics, go to [activity list](activity list).
+As this is an ambitious project for our lab, it needs an ambitious name: **Project LaserTitan**. To see the list of active development topics, go to [Laser Titan Activity list](activity list).
 
 Project LaserTitan will proceed in three phases:
 
