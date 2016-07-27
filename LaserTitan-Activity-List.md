@@ -23,13 +23,16 @@
   
 ## LaserTitan Tracker - Saba / Mohamed
 * Saba: EKF now coded. Need initializations for IMU biases, done with Allan covariance method
-    *  Complete EKF refactor, in particular the base filter.
+    *  Complete unit testing of runge-kutta
+    *  Prediction verification
     *  IMU specific calibration run allan variance to have an initial estimate of the noise. 
     *  Test it all out on the dataset with the covariance estimates.
+    *  Complete EKF refactor, in particular the base filter.
 
 * Mohamed: IMU only calibration, IMU-camera calibration project initiated.  
-    * Look at Taylor camera details
-    * Investigate online estimation of intrinsic calibration, talk to Arun.
+    * Summarize Taylor camera model
+    * Run kalibr tool
+    * Formulate error estimation method for intrinsics to enable online intrinsic estimation
 
 ## MCPTAM Husky Demo - Stan
 * Jason/Arun: The calibration experts are going to calibrate the begeezers out of the rig. 
