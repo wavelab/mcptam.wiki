@@ -27,7 +27,6 @@
     
 ## LaserTitan Tracker - Saba / Mohamed
 * Saba: EKF now coded. Need initializations for IMU biases, done with Allan covariance method
-    * Convert the dataset to NED from LLA, using either ETH code or wavelab code
     *  Complete unit testing of runge-kutta
     *  Prediction verification
     *  IMU specific calibration run allan variance to have an initial estimate of the noise. 
@@ -35,6 +34,7 @@
     *  Complete EKF refactor, in particular the base filter.
 
 * Mohamed: IMU only calibration, IMU-camera calibration project initiated.  
+    * Convert the dataset to NED from LLA and send to Saba, based on the first dataset point as a reference point
     * Summarize Taylor camera model
     * Run kalibr tool
     * Formulate error estimation method for intrinsics to enable online intrinsic estimation
