@@ -1,8 +1,11 @@
 ## MCPTAM Improvements
-* Saba: CPER branch almost ready, latest tests confirm merged codes work as expected.
-    * Make an issue to resolve annoying delay problem.
+* Saba: 
+    * Saba to attempt to resolve delay issue based on theory, Arun to follow up.
 * Arun: 
-    * Final quick code review and merge into master.
+    * Make CPER default option.
+* Melissa: Suggested we need evaluation methods for the features, and the ability to switch features in MCPTAM.
+    * Add in feature selection from OpenCV as a parameter in MCPTAM.
+
 
 ## LaserTitan Front End - Melissa / Jason
 * Jason: Working with ROS/OpenCV checking out features, tried out Harris, Shi-Tomasi, more to try.
@@ -11,8 +14,6 @@
     * Converting to parameters
     * Clean up readme to not be uvc_cam specific
     * Fully understand the patch warping and matching classes.
-* Melissa: Suggested we need evaluation methods for the features, and the ability to switch features in MCPTAM.
-    * Add in feature selection from OpenCV as a parameter in MCPTAM.
 * Steve: 
     * Test it out. 
 
